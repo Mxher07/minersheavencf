@@ -16,7 +16,7 @@ public class MinersDimension extends MinersHeaven {
    public static BlockModPortal modPortal;
    public static BlockPortalFire portalFire;
    public static oldModPortal oldPortal;
-
+/*
    public static void registerItemAndBlocks() {
       portalFire = (BlockPortalFire)(new BlockPortalFire()).func_149715_a(1.0F).func_149663_c("FirePortal");
       modPortal = (BlockModPortal)(new BlockModPortal()).func_149715_a(1.0F).func_149663_c("ModPortal");
@@ -27,6 +27,30 @@ public class MinersDimension extends MinersHeaven {
       GameRegistry.registerItem(PortalIgniter, PortalIgniter.func_77658_a());
       GameRegistry.registerBlock(oldPortal, oldPortal.func_149739_a());
    }
+*/
+
+    public static void registerItemAndBlocks() {
+    portalFire = (BlockPortalFire)(new BlockPortalFire())
+        .setLightOpacity(1)
+        .setUnlocalizedName("FirePortal");
+    
+    modPortal = (BlockModPortal)(new BlockModPortal())
+        .setLightOpacity(1)
+        .setUnlocalizedName("ModPortal");
+    
+    PortalIgniter = (new ItemIgniter())
+        .setCreativeTab(modTab)
+        .setUnlocalizedName("portalIgniter");
+    
+    oldPortal = (oldModPortal)(new oldModPortal())
+        .setLightOpacity(1)
+        .setUnlocalizedName("oldPortal");
+    
+    GameRegistry.registerBlock(modPortal, modPortal.getUnlocalizedName());
+    GameRegistry.registerBlock(portalFire, portalFire.getUnlocalizedName());
+    GameRegistry.registerItem(PortalIgniter, PortalIgniter.getUnlocalizedName());
+    GameRegistry.registerBlock(oldPortal, oldPortal.getUnlocalizedName());
+}
 
    public static void registerDimension() {
       DimensionManager.registerProviderType(10, MinersProvider.class, true);

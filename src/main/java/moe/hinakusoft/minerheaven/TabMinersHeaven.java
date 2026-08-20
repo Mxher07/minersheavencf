@@ -12,7 +12,7 @@ public class TabMinersHeaven extends CreativeTabs {
    }
 
    @SideOnly(Side.CLIENT)
-   public Item func_78016_d() {
+   public Item getItem() {
       return MinersItem.Pplatinum;
    }
 }

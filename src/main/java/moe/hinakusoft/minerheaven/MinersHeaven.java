@@ -90,7 +90,7 @@ public class MinersHeaven {
       }
 
    }
-
+    /*
    @EventHandler
    public void init(FMLInitializationEvent event) {
       (new Thread(new Runnable() {
@@ -137,6 +137,8 @@ public class MinersHeaven {
          }
       })).start();
    }
+   // What a holy shit of this code ---wurozaye
+   */
 
    public String getTime() {
       Calendar date = Calendar.getInstance();
@@ -145,7 +147,12 @@ public class MinersHeaven {
       return s;
    }
 
+    /*
    public static void addMessage(String message) {
       Minecraft.func_71410_x().field_71456_v.func_146158_b().func_146227_a(new ChatComponentText("§3[Miners]§r " + message));
    }
+   */
+   public static void addMessage(String message) {
+    Minecraft.getMinecraft().ingameGUI.getChatGUI().printChatMessage(new ChatComponentText("§3[Miners]§r " + message));
+}
 }
