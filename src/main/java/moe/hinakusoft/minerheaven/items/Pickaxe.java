@@ -13,18 +13,36 @@ import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.Item.ToolMaterial;
 
 public class Pickaxe extends ItemPickaxe {
-   public Pickaxe(ToolMaterial p_i45347_1_, String name) {
-      super(p_i45347_1_);
-      this.func_77637_a(MinersHeaven.modTab);
-      this.func_77655_b(name);
+   public Pickaxe(ToolMaterial material, String name) {
+      super(material);
+      this.setCreativeTab(MinersHeaven.modTab);
+      this.setUnlocalizedName(name);
    }
 
-   public boolean func_150897_b(Block p_150897_1_) {
-      return p_150897_1_ == Blocks.field_150343_Z?this.field_77862_b.func_77996_d() == 3:(p_150897_1_ != MinersBlock.Opal && p_150897_1_ != MinersBlock.oreOpal?(p_150897_1_ != Blocks.field_150484_ah && p_150897_1_ != Blocks.field_150482_ag?(p_150897_1_ != Blocks.field_150412_bA && p_150897_1_ != Blocks.field_150475_bE?(p_150897_1_ != Blocks.field_150340_R && p_150897_1_ != Blocks.field_150352_o?(p_150897_1_ != Blocks.field_150339_S && p_150897_1_ != Blocks.field_150366_p?(p_150897_1_ != Blocks.field_150368_y && p_150897_1_ != Blocks.field_150369_x?(p_150897_1_ != Blocks.field_150450_ax && p_150897_1_ != Blocks.field_150439_ay?(p_150897_1_.func_149688_o() == Material.field_151576_e?true:(p_150897_1_.func_149688_o() == Material.field_151573_f?true:p_150897_1_.func_149688_o() == Material.field_151574_g)):this.field_77862_b.func_77996_d() >= 2):this.field_77862_b.func_77996_d() >= 2):this.field_77862_b.func_77996_d() >= 1):this.field_77862_b.func_77996_d() >= 1):this.field_77862_b.func_77996_d() >= 2):this.field_77862_b.func_77996_d() >= 2):this == MinersItem.Pplatinum);
+   public boolean func_150897_b(Block block) {
+      // Only the platinum pickaxe can harvest opal ore.
+      if(block == MinersBlock.Opal || block == MinersBlock.oreOpal) {
+         return this == MinersItem.Pplatinum;
+      }
+      if(block == Blocks.obsidian) {
+         return this.toolMaterial.getHarvestLevel() == 3;
+      }
+      if(block == Blocks.diamond_block || block == Blocks.diamond_ore
+            || block == Blocks.emerald_ore || block == Blocks.emerald_block
+            || block == Blocks.lapis_block || block == Blocks.lapis_ore
+            || block == Blocks.redstone_ore || block == Blocks.lit_redstone_ore) {
+         return this.toolMaterial.getHarvestLevel() >= 2;
+      }
+      if(block == Blocks.gold_block || block == Blocks.gold_ore
+            || block == Blocks.iron_block || block == Blocks.iron_ore) {
+         return this.toolMaterial.getHarvestLevel() >= 1;
+      }
+      Material material = block.getMaterial();
+      return material == Material.rock || material == Material.iron || material == Material.anvil;
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister icon) {
-      this.field_77791_bV = icon.func_94245_a("miners:" + this.func_77658_a().substring(5));
+   public void registerIcons(IIconRegister icon) {
+      this.itemIcon = icon.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
    }
 }

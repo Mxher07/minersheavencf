@@ -3,141 +3,135 @@ package moe.hinakusoft.minerheaven.world;
 import moe.hinakusoft.minerheaven.MinersDimension;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraft.world.World;
 
 public class ItemIgniter extends Item {
+
+   /** Offsets (relative to the ignited position) cleared before a portal frame is built. */
+   private static final int[][] PORTAL_CLEAR_OFFSETS = {
+      {0, 0, 1}, {0, 0, 2}, {1, 0, 1}, {1, 0, 2}, {1, 0, 0}, {2, 0, 0}, {2, 0, 1},
+      {0, 0, -1}, {0, 0, -2}, {-1, 0, -1}, {-1, 0, -2}, {-1, 0, 0}, {-2, 0, 0}, {-2, 0, -1},
+      {-1, 0, 1}, {1, 0, -1}, {1, 0, -2}, {-2, 0, 1}, {2, 0, -1}, {-1, 0, 2},
+      {0, -1, 0}, {0, 0, 0}
+   };
+
    public ItemIgniter() {
-      this.field_77777_bU = 1;
-      this.func_77656_e(64);
+      this.maxStackSize = 1;
+      this.setMaxDamage(64);
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister reg) {
-      this.field_77791_bV = reg.func_94245_a("miners:Igniter");
+   public void registerIcons(IIconRegister reg) {
+      this.itemIcon = reg.registerIcon("miners:Igniter");
    }
 
-   public boolean func_77648_a(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, World par3World, int par4, int par5, int par6, int par7, float par8, float par9, float par10) {
-      if(par7 == 0) {
-         --par5;
-      }
+   public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+      ForgeDirection facing = ForgeDirection.getOrientation(side);
+      int targetX = x + facing.offsetX;
+      int targetY = y + facing.offsetY;
+      int targetZ = z + facing.offsetZ;
 
-      if(par7 == 1) {
-         ++par5;
-      }
-
-      if(par7 == 2) {
-         --par6;
-      }
-
-      if(par7 == 3) {
-         ++par6;
-      }
-
-      if(par7 == 4) {
-         --par4;
-      }
-
-      if(par7 == 5) {
-         ++par4;
-      }
-
-      if(!par2EntityPlayer.func_82247_a(par4, par5, par6, par7, par1ItemStack)) {
+      if(!player.canPlayerEdit(targetX, targetY, targetZ, side, stack)) {
          return false;
-      } else {
-         if(par3World.func_147437_c(par4, par5, par6)) {
-            par3World.func_72908_a((double)par4 + 0.5D, (double)par5 + 0.5D, (double)par6 + 0.5D, "fire.ignite", 1.0F, field_77697_d.nextFloat() * 0.4F + 0.8F);
-            par3World.func_147449_b(par4, par5, par6, MinersDimension.portalFire);
-         }
-
-         if(par3World.func_147439_a(par4, par5 - 1, par6) == Blocks.field_150484_ah) {
-            par3World.func_72908_a((double)par4 + 0.5D, (double)par5 + 0.5D, (double)par6 + 0.5D, "fire.ignite", 1.0F, field_77697_d.nextFloat() * 0.4F + 0.8F);
-            par3World.func_72908_a((double)par4 + 0.5D, (double)par5 + 0.5D, (double)par6 + 0.5D, "ambient.cave.cave", 1.0F, field_77697_d.nextFloat() * 0.4F + 0.8F);
-            par3World.func_147468_f(par4, par5, par6 + 1);
-            par3World.func_147468_f(par4, par5, par6 + 2);
-            par3World.func_147468_f(par4 + 1, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 + 2);
-            par3World.func_147468_f(par4 + 1, par5, par6);
-            par3World.func_147468_f(par4 + 2, par5, par6);
-            par3World.func_147468_f(par4 + 2, par5, par6 + 1);
-            par3World.func_147468_f(par4, par5, par6 - 1);
-            par3World.func_147468_f(par4, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 1, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 1, par5, par6);
-            par3World.func_147468_f(par4 - 2, par5, par6);
-            par3World.func_147468_f(par4 - 2, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 - 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 2, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 2, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 + 2);
-            par3World.func_147468_f(par4, par5 - 1, par6);
-            par3World.func_147468_f(par4, par5, par6);
-            par3World.func_147449_b(par4, par5 - 1, par6, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4, par5 + 2, par6, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 2, par5, par6 + 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 - 2, par5, par6 + 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 2, par5, par6 - 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 - 2, par5, par6 - 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 2, par5 + 1, par6 + 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 - 2, par5 + 1, par6 + 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 2, par5 + 1, par6 - 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 - 2, par5 + 1, par6 - 2, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 2, par5 + 2, par6 + 2, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4 - 2, par5 + 2, par6 + 2, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4 + 2, par5 + 2, par6 - 2, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4 - 2, par5 + 2, par6 - 2, Blocks.field_150426_aN);
-            par3World.func_147465_d(par4, par5, par6, MinersDimension.modPortal, 0, 2);
-            par3World.func_147465_d(par4, par5 + 1, par6, MinersDimension.modPortal, 0, 2);
-            par3World.func_147449_b(par4, par5 + 2, par6 + 1, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4 + 1, par5 + 2, par6, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4 - 1, par5 + 2, par6, Blocks.field_150426_aN);
-            par3World.func_147449_b(par4, par5 + 2, par6 - 1, Blocks.field_150426_aN);
-         }
-
-         if(par3World.func_147439_a(par4, par5 - 1, par6) == Blocks.field_150371_ca && par3World.func_147439_a(par4 + 1, par5 - 1, par6) == Blocks.field_150371_ca && par3World.func_147439_a(par4 - 1, par5 - 1, par6) == Blocks.field_150371_ca && par3World.func_147439_a(par4, par5 - 1, par6 + 1) == Blocks.field_150371_ca && par3World.func_147439_a(par4, par5 - 1, par6 - 1) == Blocks.field_150371_ca) {
-            par3World.func_72908_a((double)par4 + 0.5D, (double)par5 + 0.5D, (double)par6 + 0.5D, "fire.ignite", 1.0F, field_77697_d.nextFloat() * 0.4F + 0.8F);
-            par3World.func_72908_a((double)par4 + 0.5D, (double)par5 + 0.5D, (double)par6 + 0.5D, "ambient.cave.cave", 1.0F, field_77697_d.nextFloat() * 0.4F + 0.8F);
-            par3World.func_147468_f(par4, par5, par6 + 1);
-            par3World.func_147468_f(par4, par5, par6 + 2);
-            par3World.func_147468_f(par4 + 1, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 + 2);
-            par3World.func_147468_f(par4 + 1, par5, par6);
-            par3World.func_147468_f(par4 + 2, par5, par6);
-            par3World.func_147468_f(par4 + 2, par5, par6 + 1);
-            par3World.func_147468_f(par4, par5, par6 - 1);
-            par3World.func_147468_f(par4, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 1, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 1, par5, par6);
-            par3World.func_147468_f(par4 - 2, par5, par6);
-            par3World.func_147468_f(par4 - 2, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 - 1);
-            par3World.func_147468_f(par4 + 1, par5, par6 - 2);
-            par3World.func_147468_f(par4 - 2, par5, par6 + 1);
-            par3World.func_147468_f(par4 + 2, par5, par6 - 1);
-            par3World.func_147468_f(par4 - 1, par5, par6 + 2);
-            par3World.func_147468_f(par4, par5 - 1, par6);
-            par3World.func_147468_f(par4, par5, par6);
-            par3World.func_147449_b(par4, par5 - 1, par6, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4, par5 + 2, par6, Blocks.field_150371_ca);
-            par3World.func_147465_d(par4, par5, par6, MinersDimension.oldPortal, 0, 2);
-            par3World.func_147465_d(par4, par5 + 1, par6, MinersDimension.oldPortal, 0, 2);
-            par3World.func_147449_b(par4, par5 + 2, par6 + 1, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 + 1, par5 + 2, par6, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4 - 1, par5 + 2, par6, Blocks.field_150371_ca);
-            par3World.func_147449_b(par4, par5 + 2, par6 - 1, Blocks.field_150371_ca);
-         }
-
-         par1ItemStack.func_77972_a(1, par2EntityPlayer);
-         return true;
       }
+
+      if(world.isAirBlock(targetX, targetY, targetZ)) {
+         this.playIgniteSound(world, targetX, targetY, targetZ);
+         world.setBlock(targetX, targetY, targetZ, MinersDimension.portalFire);
+      }
+
+      Block below = world.getBlock(targetX, targetY - 1, targetZ);
+      if(below == Blocks.diamond_block) {
+         this.buildModPortalFrame(world, targetX, targetY, targetZ);
+      } else if(this.isQuartzPad(world, targetX, targetY, targetZ)) {
+         this.buildOldPortalFrame(world, targetX, targetY, targetZ);
+      }
+
+      stack.damageItem(1, player);
+      return true;
+   }
+
+   /** Lights the Miner's Heaven portal on a diamond block. */
+   private void buildModPortalFrame(World world, int x, int y, int z) {
+      this.playPortalSounds(world, x, y, z);
+      this.clearPortalArea(world, x, y, z);
+
+      // Corner pillars and floor marker
+      world.setBlock(x, y - 1, z, Blocks.quartz_block);
+      world.setBlock(x, y + 2, z, Blocks.quartz_block);
+      world.setBlock(x + 2, y, z + 2, Blocks.quartz_block);
+      world.setBlock(x - 2, y, z + 2, Blocks.quartz_block);
+      world.setBlock(x + 2, y, z - 2, Blocks.quartz_block);
+      world.setBlock(x - 2, y, z - 2, Blocks.quartz_block);
+      world.setBlock(x + 2, y + 1, z + 2, Blocks.quartz_block);
+      world.setBlock(x - 2, y + 1, z + 2, Blocks.quartz_block);
+      world.setBlock(x + 2, y + 1, z - 2, Blocks.quartz_block);
+      world.setBlock(x - 2, y + 1, z - 2, Blocks.quartz_block);
+      world.setBlock(x + 2, y + 2, z + 2, Blocks.glowstone);
+      world.setBlock(x - 2, y + 2, z + 2, Blocks.glowstone);
+      world.setBlock(x + 2, y + 2, z - 2, Blocks.glowstone);
+      world.setBlock(x - 2, y + 2, z - 2, Blocks.glowstone);
+
+      // Portal column
+      world.setBlock(x, y, z, MinersDimension.modPortal, 0, 2);
+      world.setBlock(x, y + 1, z, MinersDimension.modPortal, 0, 2);
+
+      // Portal crown
+      world.setBlock(x, y + 2, z + 1, Blocks.glowstone);
+      world.setBlock(x + 1, y + 2, z, Blocks.glowstone);
+      world.setBlock(x - 1, y + 2, z, Blocks.glowstone);
+      world.setBlock(x, y + 2, z - 1, Blocks.glowstone);
+   }
+
+   /** Relights the legacy Miner's Heaven portal on a quartz pad. */
+   private void buildOldPortalFrame(World world, int x, int y, int z) {
+      this.playPortalSounds(world, x, y, z);
+      this.clearPortalArea(world, x, y, z);
+
+      world.setBlock(x, y - 1, z, Blocks.quartz_block);
+      world.setBlock(x, y + 2, z, Blocks.quartz_block);
+
+      // Portal column
+      world.setBlock(x, y, z, MinersDimension.oldPortal, 0, 2);
+      world.setBlock(x, y + 1, z, MinersDimension.oldPortal, 0, 2);
+
+      // Portal crown
+      world.setBlock(x, y + 2, z + 1, Blocks.quartz_block);
+      world.setBlock(x + 1, y + 2, z, Blocks.quartz_block);
+      world.setBlock(x - 1, y + 2, z, Blocks.quartz_block);
+      world.setBlock(x, y + 2, z - 1, Blocks.quartz_block);
+   }
+
+   private boolean isQuartzPad(World world, int x, int y, int z) {
+      return world.getBlock(x, y - 1, z) == Blocks.quartz_block
+          && world.getBlock(x + 1, y - 1, z) == Blocks.quartz_block
+          && world.getBlock(x - 1, y - 1, z) == Blocks.quartz_block
+          && world.getBlock(x, y - 1, z + 1) == Blocks.quartz_block
+          && world.getBlock(x, y - 1, z - 1) == Blocks.quartz_block;
+   }
+
+   private void clearPortalArea(World world, int x, int y, int z) {
+      for(int i = 0; i < PORTAL_CLEAR_OFFSETS.length; ++i) {
+         int[] offset = PORTAL_CLEAR_OFFSETS[i];
+         world.setBlockToAir(x + offset[0], y + offset[1], z + offset[2]);
+      }
+   }
+
+   private void playIgniteSound(World world, int x, int y, int z) {
+      world.playSoundEffect((double)x + 0.5D, (double)y + 0.5D, (double)z + 0.5D,
+         "fire.ignite", 1.0F, itemRand.nextFloat() * 0.4F + 0.8F);
+   }
+
+   private void playPortalSounds(World world, int x, int y, int z) {
+      this.playIgniteSound(world, x, y, z);
+      world.playSoundEffect((double)x + 0.5D, (double)y + 0.5D, (double)z + 0.5D,
+         "ambient.cave.cave", 1.0F, itemRand.nextFloat() * 0.4F + 0.8F);
    }
 }

@@ -14,8 +14,8 @@ public class ShovelOpal extends Shovel {
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister icon) {
-      super.func_94581_a(icon);
+   public void registerIcons(IIconRegister icon) {
+      super.registerIcons(icon);
    }
 
    public boolean hasEffect(ItemStack par1ItemStack, int pass) {

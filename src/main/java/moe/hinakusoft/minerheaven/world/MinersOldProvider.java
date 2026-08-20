@@ -11,16 +11,16 @@ import net.minecraft.world.biome.WorldChunkManagerHell;
 import net.minecraft.world.chunk.IChunkProvider;
 
 public class MinersOldProvider extends WorldProvider {
-   public void func_76572_b() {
-      this.field_76578_c = new WorldChunkManagerHell(MinersHeaven.MineBiomeOld, 0.0F);
-      this.field_76576_e = true;
-      this.field_76574_g = 11;
+   public void registerWorldChunkManager() {
+      this.worldChunkMgr = new WorldChunkManagerHell(MinersHeaven.MineBiomeOld, 0.0F);
+      this.hasNoSky = true;
+      this.dimensionId = 11;
    }
 
    @SideOnly(Side.CLIENT)
-   public Vec3 func_76562_b(float par1, float par2) {
+   public Vec3 getFogColor(float par1, float par2) {
       int i = 10518688;
-      float f2 = MathHelper.func_76134_b(par1 * 3.1415927F * 2.0F) * 2.0F + 0.5F;
+      float f2 = MathHelper.cos(par1 * 3.1415927F * 2.0F) * 2.0F + 0.5F;
       if(f2 < 0.0F) {
          f2 = 0.0F;
       }
@@ -35,37 +35,37 @@ public class MinersOldProvider extends WorldProvider {
       f3 *= f2 * 0.0F + 0.15F;
       f4 *= f2 * 0.0F + 0.15F;
       f5 *= f2 * 0.0F + 0.15F;
-      return Vec3.func_72443_a((double)f3, (double)f4, (double)f5);
+      return Vec3.createVectorHelper((double)f3, (double)f4, (double)f5);
    }
 
-   protected void func_76556_a() {
+   protected void generateLightBrightnessTable() {
       float f = 0.45F;
 
       for(int i = 0; i <= 15; ++i) {
          float f1 = 1.0F - (float)i / 15.0F;
-         this.field_76573_f[i] = (1.0F - f1) / (f1 * 3.0F + 1.0F) * (1.0F - f) + f;
+         this.lightBrightnessTable[i] = (1.0F - f1) / (f1 * 3.0F + 1.0F) * (1.0F - f) + f;
       }
 
    }
 
-   public IChunkProvider func_76555_c() {
-      return new ChunkProviderMinersOld(this.field_76579_a, this.field_76579_a.func_72905_C());
+   public IChunkProvider createChunkGenerator() {
+      return new ChunkProviderMinersOld(this.worldObj, this.worldObj.getSeed());
    }
 
-   public boolean func_76569_d() {
+   public boolean isSurfaceWorld() {
       return false;
    }
 
-   public boolean func_76567_e() {
+   public boolean canRespawnHere() {
       return false;
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean func_76568_b(int par1, int par2) {
+   public boolean doesXZShowFog(int par1, int par2) {
       return false;
    }
 
-   public String func_80007_l() {
+   public String getDimensionName() {
       return "Miner\'s Heaven (Old)";
    }
 }

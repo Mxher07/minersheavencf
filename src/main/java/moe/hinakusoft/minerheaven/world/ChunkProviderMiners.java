@@ -47,7 +47,6 @@ public class ChunkProviderMiners implements IChunkProvider {
    double[] noiseData3;
    double[] noiseData4;
    double[] noiseData5;
-   private static final String __OBFID = "CL_00000392";
 
    public ChunkProviderMiners(World par1World, long par2) {
       this.netherCaveGenerator = TerrainGen.getModdedMapGen(this.netherCaveGenerator, EventType.NETHER_CAVE);
@@ -71,13 +70,13 @@ public class ChunkProviderMiners implements IChunkProvider {
       this.netherNoiseGen7 = (NoiseGeneratorOctaves)noiseGens[6];
    }
 
-   public void func_147419_a(int p_147419_1_, int p_147419_2_, Block[] p_147419_3_) {
+   public void generateTerrain(int chunkX, int chunkZ, Block[] blocks) {
       byte b0 = 4;
       byte b1 = 32;
       int k = b0 + 1;
       byte b2 = 17;
       int l = b0 + 1;
-      this.noiseField = this.initializeNoiseField(this.noiseField, p_147419_1_ * b0, 0, p_147419_2_ * b0, k, b2, l);
+      this.noiseField = this.initializeNoiseField(this.noiseField, chunkX * b0, 0, chunkZ * b0, k, b2, l);
 
       for(int i1 = 0; i1 < b0; ++i1) {
          for(int j1 = 0; j1 < b0; ++j1) {
@@ -109,14 +108,14 @@ public class ChunkProviderMiners implements IChunkProvider {
                      for(int k2 = 0; k2 < 4; ++k2) {
                         Block block = null;
                         if(k1 * 8 + l1 < b1) {
-                           block = Blocks.field_150350_a;
+                           block = Blocks.air;
                         }
 
                         if(d15 > 0.0D) {
-                           block = Blocks.field_150348_b;
+                           block = Blocks.stone;
                         }
 
-                        p_147419_3_[j2] = block;
+                        blocks[j2] = block;
                         j2 += short1;
                         d15 += d16;
                      }
@@ -136,15 +135,15 @@ public class ChunkProviderMiners implements IChunkProvider {
 
    }
 
-   public void func_147418_b(int p_147418_1_, int p_147418_2_, Block[] p_147418_3_) {
-      ReplaceBiomeBlocks event = new ReplaceBiomeBlocks(this, p_147418_1_, p_147418_2_, p_147418_3_, (BiomeGenBase[])null);
+   public void replaceBiomeBlocks(int chunkX, int chunkZ, Block[] blocks) {
+      ReplaceBiomeBlocks event = new ReplaceBiomeBlocks(this, chunkX, chunkZ, blocks, (BiomeGenBase[])null);
       MinecraftForge.EVENT_BUS.post(event);
       if(event.getResult() != Result.DENY) {
          byte b0 = 64;
          double d0 = 0.03125D;
-         this.slowsandNoise = this.slowsandGravelNoiseGen.func_76304_a(this.slowsandNoise, p_147418_1_ * 16, p_147418_2_ * 16, 0, 16, 16, 1, d0, d0, 1.0D);
-         this.gravelNoise = this.slowsandGravelNoiseGen.func_76304_a(this.gravelNoise, p_147418_1_ * 16, 109, p_147418_2_ * 16, 16, 1, 16, d0, 1.0D, d0);
-         this.netherrackExclusivityNoise = this.netherrackExculsivityNoiseGen.func_76304_a(this.netherrackExclusivityNoise, p_147418_1_ * 16, p_147418_2_ * 16, 0, 16, 16, 1, d0 * 2.0D, d0 * 2.0D, d0 * 2.0D);
+         this.slowsandNoise = this.slowsandGravelNoiseGen.generateNoiseOctaves(this.slowsandNoise, chunkX * 16, chunkZ * 16, 0, 16, 16, 1, d0, d0, 1.0D);
+         this.gravelNoise = this.slowsandGravelNoiseGen.generateNoiseOctaves(this.gravelNoise, chunkX * 16, 109, chunkZ * 16, 16, 1, 16, d0, 1.0D, d0);
+         this.netherrackExclusivityNoise = this.netherrackExculsivityNoiseGen.generateNoiseOctaves(this.netherrackExclusivityNoise, chunkX * 16, chunkZ * 16, 0, 16, 16, 1, d0 * 2.0D, d0 * 2.0D, d0 * 2.0D);
 
          for(int k = 0; k < 16; ++k) {
             for(int l = 0; l < 16; ++l) {
@@ -152,53 +151,53 @@ public class ChunkProviderMiners implements IChunkProvider {
                boolean flag1 = this.gravelNoise[k + l * 16] + this.hellRNG.nextDouble() * 0.2D > 0.0D;
                int i1 = (int)(this.netherrackExclusivityNoise[k + l * 16] / 3.0D + 3.0D + this.hellRNG.nextDouble() * 0.25D);
                int j1 = -1;
-               Block block = Blocks.field_150348_b;
-               Block block1 = Blocks.field_150348_b;
+               Block block = Blocks.stone;
+               Block block1 = Blocks.stone;
 
                for(int k1 = 127; k1 >= 0; --k1) {
                   int l1 = (l * 16 + k) * 128 + k1;
                   if(k1 < 127 - this.hellRNG.nextInt(5) && k1 > 0 + this.hellRNG.nextInt(5)) {
-                     Block block2 = p_147418_3_[l1];
-                     if(block2 != null && block2.func_149688_o() != Material.field_151579_a) {
-                        if(block2 == Blocks.field_150348_b) {
+                     Block block2 = blocks[l1];
+                     if(block2 != null && block2.getMaterial() != Material.air) {
+                        if(block2 == Blocks.stone) {
                            if(j1 == -1) {
                               if(i1 <= 0) {
                                  block = null;
-                                 block1 = Blocks.field_150348_b;
+                                 block1 = Blocks.stone;
                               } else if(k1 >= b0 - 4 && k1 <= b0 + 1) {
-                                 block = Blocks.field_150348_b;
-                                 block1 = Blocks.field_150348_b;
+                                 block = Blocks.stone;
+                                 block1 = Blocks.stone;
                                  if(flag1) {
-                                    block = Blocks.field_150346_d;
-                                    block1 = Blocks.field_150348_b;
+                                    block = Blocks.dirt;
+                                    block1 = Blocks.stone;
                                  }
 
                                  if(flag) {
-                                    block = Blocks.field_150348_b;
-                                    block1 = Blocks.field_150348_b;
+                                    block = Blocks.stone;
+                                    block1 = Blocks.stone;
                                  }
                               }
 
-                              if(k1 < b0 && (block == null || block.func_149688_o() == Material.field_151579_a)) {
-                                 block = Blocks.field_150350_a;
+                              if(k1 < b0 && (block == null || block.getMaterial() == Material.air)) {
+                                 block = Blocks.air;
                               }
 
                               j1 = i1;
                               if(k1 >= b0 - 1) {
-                                 p_147418_3_[l1] = block;
+                                 blocks[l1] = block;
                               } else {
-                                 p_147418_3_[l1] = block1;
+                                 blocks[l1] = block1;
                               }
                            } else if(j1 > 0) {
                               --j1;
-                              p_147418_3_[l1] = block1;
+                              blocks[l1] = block1;
                            }
                         }
                      } else {
                         j1 = -1;
                      }
                   } else {
-                     p_147418_3_[l1] = Blocks.field_150357_h;
+                     blocks[l1] = Blocks.bedrock;
                   }
                }
             }
@@ -207,25 +206,25 @@ public class ChunkProviderMiners implements IChunkProvider {
       }
    }
 
-   public Chunk func_73158_c(int par1, int par2) {
-      return this.func_73154_d(par1, par2);
+   public Chunk loadChunk(int par1, int par2) {
+      return this.provideChunk(par1, par2);
    }
 
-   public Chunk func_73154_d(int par1, int par2) {
+   public Chunk provideChunk(int par1, int par2) {
       this.hellRNG.setSeed((long)par1 * 341873128712L + (long)par2 * 132897987541L);
-      Block[] ablock = new Block['耀'];
-      this.func_147419_a(par1, par2, ablock);
-      this.func_147418_b(par1, par2, ablock);
+      Block[] ablock = new Block[32768];
+      this.generateTerrain(par1, par2, ablock);
+      this.replaceBiomeBlocks(par1, par2, ablock);
       this.netherCaveGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
       Chunk chunk = new Chunk(this.worldObj, ablock, par1, par2);
-      BiomeGenBase[] abiomegenbase = this.worldObj.func_72959_q().func_76933_b((BiomeGenBase[])null, par1 * 16, par2 * 16, 16, 16);
-      byte[] abyte = chunk.func_76605_m();
+      BiomeGenBase[] abiomegenbase = this.worldObj.getWorldChunkManager().loadBlockGeneratorData((BiomeGenBase[])null, par1 * 16, par2 * 16, 16, 16);
+      byte[] abyte = chunk.getBiomeArray();
 
       for(int k = 0; k < abyte.length; ++k) {
-         abyte[k] = (byte)abiomegenbase[k].field_76756_M;
+         abyte[k] = (byte)abiomegenbase[k].biomeID;
       }
 
-      chunk.func_76613_n();
+      chunk.resetRelightChecks();
       return chunk;
    }
 
@@ -241,11 +240,11 @@ public class ChunkProviderMiners implements IChunkProvider {
 
          double d0 = 684.412D;
          double d1 = 2053.236D;
-         this.noiseData4 = this.netherNoiseGen6.func_76304_a(this.noiseData4, par2, par3, par4, par5, 1, par7, 1.0D, 0.0D, 1.0D);
-         this.noiseData5 = this.netherNoiseGen7.func_76304_a(this.noiseData5, par2, par3, par4, par5, 1, par7, 100.0D, 0.0D, 100.0D);
-         this.noiseData1 = this.netherNoiseGen3.func_76304_a(this.noiseData1, par2, par3, par4, par5, par6, par7, d0 / 80.0D, d1 / 60.0D, d0 / 80.0D);
-         this.noiseData2 = this.netherNoiseGen1.func_76304_a(this.noiseData2, par2, par3, par4, par5, par6, par7, d0, d1, d0);
-         this.noiseData3 = this.netherNoiseGen2.func_76304_a(this.noiseData3, par2, par3, par4, par5, par6, par7, d0, d1, d0);
+         this.noiseData4 = this.netherNoiseGen6.generateNoiseOctaves(this.noiseData4, par2, par3, par4, par5, 1, par7, 1.0D, 0.0D, 1.0D);
+         this.noiseData5 = this.netherNoiseGen7.generateNoiseOctaves(this.noiseData5, par2, par3, par4, par5, 1, par7, 100.0D, 0.0D, 100.0D);
+         this.noiseData1 = this.netherNoiseGen3.generateNoiseOctaves(this.noiseData1, par2, par3, par4, par5, par6, par7, d0 / 80.0D, d1 / 60.0D, d0 / 80.0D);
+         this.noiseData2 = this.netherNoiseGen1.generateNoiseOctaves(this.noiseData2, par2, par3, par4, par5, par6, par7, d0, d1, d0);
+         this.noiseData3 = this.netherNoiseGen2.generateNoiseOctaves(this.noiseData3, par2, par3, par4, par5, par6, par7, d0, d1, d0);
          int k1 = 0;
          int l1 = 0;
          double[] adouble1 = new double[par6];
@@ -343,12 +342,12 @@ public class ChunkProviderMiners implements IChunkProvider {
       }
    }
 
-   public boolean func_73149_a(int par1, int par2) {
+   public boolean chunkExists(int par1, int par2) {
       return true;
    }
 
-   public void func_73153_a(IChunkProvider par1IChunkProvider, int par2, int par3) {
-      BlockFalling.field_149832_M = true;
+   public void populate(IChunkProvider par1IChunkProvider, int par2, int par3) {
+      BlockFalling.fallInstantly = true;
       MinecraftForge.EVENT_BUS.post(new Pre(par1IChunkProvider, this.worldObj, this.hellRNG, par2, par3, false));
       int k = par2 * 16;
       int l = par3 * 16;
@@ -361,53 +360,53 @@ public class ChunkProviderMiners implements IChunkProvider {
          j1 = k + this.hellRNG.nextInt(16) + 8;
          k1 = this.hellRNG.nextInt(128);
          l1 = l + this.hellRNG.nextInt(16) + 8;
-         (new WorldGenFlowers(Blocks.field_150338_P)).func_76484_a(this.worldObj, this.hellRNG, j1, k1, l1);
+         (new WorldGenFlowers(Blocks.brown_mushroom)).generate(this.worldObj, this.hellRNG, j1, k1, l1);
       }
 
       if(doGen && this.hellRNG.nextInt(1) == 0) {
          j1 = k + this.hellRNG.nextInt(16) + 8;
          k1 = this.hellRNG.nextInt(128);
          l1 = l + this.hellRNG.nextInt(16) + 8;
-         (new WorldGenFlowers(Blocks.field_150337_Q)).func_76484_a(this.worldObj, this.hellRNG, j1, k1, l1);
+         (new WorldGenFlowers(Blocks.red_mushroom)).generate(this.worldObj, this.hellRNG, j1, k1, l1);
       }
 
       MinecraftForge.EVENT_BUS.post(new Post(this.worldObj, this.hellRNG, k, l));
       MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.terraingen.PopulateChunkEvent.Post(par1IChunkProvider, this.worldObj, this.hellRNG, par2, par3, false));
-      BlockFalling.field_149832_M = false;
+      BlockFalling.fallInstantly = false;
    }
 
-   public boolean func_73151_a(boolean par1, IProgressUpdate par2IProgressUpdate) {
+   public boolean saveChunks(boolean par1, IProgressUpdate par2IProgressUpdate) {
       return true;
    }
 
-   public void func_104112_b() {
+   public void saveExtraData() {
    }
 
-   public boolean func_73156_b() {
+   public boolean unloadQueuedChunks() {
       return false;
    }
 
-   public boolean func_73157_c() {
+   public boolean canSave() {
       return true;
    }
 
-   public String func_73148_d() {
+   public String makeString() {
       return "MinersRandomLevelSource";
    }
 
-   public List func_73155_a(EnumCreatureType par1EnumCreatureType, int par2, int par3, int par4) {
-      BiomeGenBase biomegenbase = this.worldObj.func_72807_a(par2, par4);
-      return biomegenbase.func_76747_a(par1EnumCreatureType);
+   public List getPossibleCreatures(EnumCreatureType par1EnumCreatureType, int par2, int par3, int par4) {
+      BiomeGenBase biomegenbase = this.worldObj.getBiomeGenForCoords(par2, par4);
+      return biomegenbase.getSpawnableList(par1EnumCreatureType);
    }
 
-   public ChunkPosition func_147416_a(World p_147416_1_, String p_147416_2_, int p_147416_3_, int p_147416_4_, int p_147416_5_) {
+   public ChunkPosition func_147416_a(World world, String structureName, int x, int y, int z) {
       return null;
    }
 
-   public int func_73152_e() {
+   public int getLoadedChunkCount() {
       return 0;
    }
 
-   public void func_82695_e(int par1, int par2) {
+   public void recreateStructures(int par1, int par2) {
    }
 }

@@ -9,12 +9,12 @@ import net.minecraft.item.Item;
 public class DustBronze extends Item {
    public DustBronze(String name) {
       this.canRepair = false;
-      this.func_77637_a(MinersHeaven.modTab);
-      this.func_77655_b(name);
+      this.setCreativeTab(MinersHeaven.modTab);
+      this.setUnlocalizedName(name);
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister icon) {
-      this.field_77791_bV = icon.func_94245_a("miners:" + this.func_77658_a().substring(5));
+   public void registerIcons(IIconRegister icon) {
+      this.itemIcon = icon.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
    }
 }

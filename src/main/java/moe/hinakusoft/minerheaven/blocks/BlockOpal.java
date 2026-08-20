@@ -1,6 +1,7 @@
 package moe.hinakusoft.minerheaven.blocks;
 
-import moe.hinakusoft.minerheaven.blocks.Storage;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Random;
 import net.minecraft.world.World;
 
@@ -8,49 +9,21 @@ public class BlockOpal extends Storage {
    public BlockOpal() {
       this.setHarvestLevel("PickPlatinum", 4);
    }
-/*
-   public void func_149734_b(World world, int p_149734_2_, int p_149734_3_, int p_149734_4_, Random rnd) {
-      for(int l = 0; l < 2; ++l) {
-         double var10000 = (double)((float)p_149734_2_ + rnd.nextFloat());
-         double d1 = (double)((float)p_149734_3_ + rnd.nextFloat());
-         var10000 = (double)((float)p_149734_4_ + rnd.nextFloat());
-         double d3 = 0.0D;
-         double d4 = 0.0D;
-         double d5 = 0.0D;
-         int i1 = rnd.nextInt(2) * 2 - 1;
-         int j1 = rnd.nextInt(2) * 2 - 1;
-         d3 = ((double)rnd.nextFloat() - 0.5D) * 0.125D;
-         d4 = ((double)rnd.nextFloat() - 0.5D) * 0.125D * 4.0D;
-         d5 = ((double)rnd.nextFloat() - 0.5D) * 0.125D;
-         double d2 = (double)p_149734_4_ + 0.5D + 0.25D * (double)j1;
-         d5 = (double)(rnd.nextFloat() * 1.0F * (float)j1) / 6.0D;
-         double d0 = (double)p_149734_2_ + 0.5D + 0.25D * (double)i1;
-         d3 = (double)(rnd.nextFloat() * 1.0F * (float)i1) / 6.0D;
-         world.func_72869_a("fireworksSpark", d0, d1, d2, d3, d4, d5);
+
+   @SideOnly(Side.CLIENT)
+   public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+      for(int i = 0; i < 2; ++i) {
+         double px = (double)((float)x + random.nextFloat());
+         double py = (double)((float)y + random.nextFloat());
+         double pz = (double)((float)z + random.nextFloat());
+         int dirX = random.nextInt(2) * 2 - 1;
+         int dirZ = random.nextInt(2) * 2 - 1;
+         px = (double)x + 0.5D + 0.25D * (double)dirX;
+         pz = (double)z + 0.5D + 0.25D * (double)dirZ;
+         double vx = (double)(random.nextFloat() * (float)dirX) / 6.0D;
+         double vy = ((double)random.nextFloat() - 0.5D) * 0.125D * 4.0D;
+         double vz = (double)(random.nextFloat() * (float)dirZ) / 6.0D;
+         world.spawnParticle("fireworksSpark", px, py, pz, vx, vy, vz);
       }
-
    }
-*/
-
-public void dropBlockAsItemWithChance(World world, int p_149734_2_, int p_149734_3_, int p_149734_4_, Random rnd) {
-   for(int l = 0; l < 2; ++l) {
-      double var10000 = (double)((float)p_149734_2_ + rnd.nextFloat());
-      double d1 = (double)((float)p_149734_3_ + rnd.nextFloat());
-      var10000 = (double)((float)p_149734_4_ + rnd.nextFloat());
-      double d3 = 0.0D;
-      double d4 = 0.0D;
-      double d5 = 0.0D;
-      int i1 = rnd.nextInt(2) * 2 - 1;
-      int j1 = rnd.nextInt(2) * 2 - 1;
-      d3 = ((double)rnd.nextFloat() - 0.5D) * 0.125D;
-      d4 = ((double)rnd.nextFloat() - 0.5D) * 0.125D * 4.0D;
-      d5 = ((double)rnd.nextFloat() - 0.5D) * 0.125D;
-      double d2 = (double)p_149734_4_ + 0.5D + 0.25D * (double)j1;
-      d5 = (double)(rnd.nextFloat() * 1.0F * (float)j1) / 6.0D;
-      double d0 = (double)p_149734_2_ + 0.5D + 0.25D * (double)i1;
-      d3 = (double)(rnd.nextFloat() * 1.0F * (float)i1) / 6.0D;
-      world.spawnParticle("fireworksSpark", d0, d1, d2, d3, d4, d5);
-   }
-}
-
 }

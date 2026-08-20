@@ -13,17 +13,17 @@ import net.minecraft.item.ItemArmor.ArmorMaterial;
 public class LeadArmor extends ItemArmor {
    public LeadArmor(ArmorMaterial material, int render, int type) {
       super(material, render, type);
-      this.func_77637_a(MinersHeaven.modTab);
+      this.setCreativeTab(MinersHeaven.modTab);
    }
 
    public String getArmorTexture(ItemStack stack, Entity entity, int slot, String type) {
-      return stack.func_77973_b() != MinersArmor.LeadHead && stack.func_77973_b() != MinersArmor.LeadPlate && stack.func_77973_b() != MinersArmor.LeadBoots?(stack.func_77973_b() == MinersArmor.LeadLegs?"miners:textures/models/armor/lead_2.png":null):"miners:textures/models/armor/lead_1.png";
+      return stack.getItem() != MinersArmor.LeadHead && stack.getItem() != MinersArmor.LeadPlate && stack.getItem() != MinersArmor.LeadBoots?(stack.getItem() == MinersArmor.LeadLegs?"miners:textures/models/armor/lead_2.png":null):"miners:textures/models/armor/lead_1.png";
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister reg) {
+   public void registerIcons(IIconRegister reg) {
       if(this == MinersArmor.LeadHead || this == MinersArmor.LeadPlate || this == MinersArmor.LeadLegs || this == MinersArmor.LeadBoots) {
-         this.field_77791_bV = reg.func_94245_a("miners:" + this.func_77658_a().substring(5));
+         this.itemIcon = reg.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
       }
 
    }

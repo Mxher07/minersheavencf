@@ -1,7 +1,5 @@
 package moe.hinakusoft.minerheaven;
 
-import moe.hinakusoft.minerheaven.ArmorMaterial;
-import moe.hinakusoft.minerheaven.MinersHeaven;
 import moe.hinakusoft.minerheaven.items.AmethystArmor;
 import moe.hinakusoft.minerheaven.items.BauxiteArmor;
 import moe.hinakusoft.minerheaven.items.BronzeArmor;
@@ -14,19 +12,20 @@ import moe.hinakusoft.minerheaven.items.PlatinumArmor;
 import moe.hinakusoft.minerheaven.items.SilverArmor;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemArmor;
 
-public class MinersArmor extends MinersHeaven {
-   static ArmorMaterial material;
-   static int RenderBauxiteArmor;
-   static int RenderChromiteArmor;
-   static int RenderBronzeArmor;
-   static int RenderFluoriteArmor;
-   static int RenderLeadArmor;
-   static int RenderPlatinumArmor;
-   static int RenderSilverArmor;
-   static int RenderAmethystArmor;
-   static int RenderJadeArmor;
-   static int RenderOpalArmor;
+public class MinersArmor {
+   private static int renderBauxite;
+   private static int renderChromite;
+   private static int renderBronze;
+   private static int renderFluorite;
+   private static int renderLead;
+   private static int renderPlatinum;
+   private static int renderSilver;
+   private static int renderAmethyst;
+   private static int renderJade;
+   private static int renderOpal;
+
    public static Item BauxiteHead;
    public static Item BauxitePlate;
    public static Item BauxiteLegs;
@@ -69,253 +68,86 @@ public class MinersArmor extends MinersHeaven {
    public static Item OpalBoots;
 
    public static void registerArmor() {
-   /*
-      ArmorMaterial var10002 = material;
-      BauxiteHead = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 0)).func_77655_b("headBauxite");
-      var10002 = material;
-      BauxitePlate = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 1)).func_77655_b("bodyBauxite");
-      var10002 = material;
-      BauxiteLegs = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 2)).func_77655_b("legsBauxite");
-      var10002 = material;
-      BauxiteBoots = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 3)).func_77655_b("bootsBauxite");
-      var10002 = material;
-      ChromiteHead = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 0)).func_77655_b("headChromite");
-      var10002 = material;
-      ChromitePlate = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 1)).func_77655_b("bodyChromite");
-      var10002 = material;
-      ChromiteLegs = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 2)).func_77655_b("legsChromite");
-      var10002 = material;
-      ChromiteBoots = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 3)).func_77655_b("bootsChromite");
-      var10002 = material;
-      FluoriteHead = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 0)).func_77655_b("headFluorite");
-      var10002 = material;
-      FluoritePlate = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 1)).func_77655_b("bodyFluorite");
-      var10002 = material;
-      FluoriteLegs = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 2)).func_77655_b("legsFluorite");
-      var10002 = material;
-      FluoriteBoots = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 3)).func_77655_b("bootsFluorite");
-      var10002 = material;
-      LeadHead = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 0)).func_77655_b("headLead");
-      var10002 = material;
-      LeadPlate = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 1)).func_77655_b("bodyLead");
-      var10002 = material;
-      LeadLegs = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 2)).func_77655_b("legsLead");
-      var10002 = material;
-      LeadBoots = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 3)).func_77655_b("bootsLead");
-      var10002 = material;
-      SilverHead = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 0)).func_77655_b("headSilver");
-      var10002 = material;
-      SilverPlate = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 1)).func_77655_b("bodySilver");
-      var10002 = material;
-      SilverLegs = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 2)).func_77655_b("legsSilver");
-      var10002 = material;
-      SilverBoots = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 3)).func_77655_b("bootsSilver");
-      var10002 = material;
-      BronzeHead = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 0)).func_77655_b("headBronze");
-      var10002 = material;
-      BronzePlate = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 1)).func_77655_b("bodyBronze");
-      var10002 = material;
-      BronzeLegs = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 2)).func_77655_b("legsBronze");
-      var10002 = material;
-      BronzeBoots = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 3)).func_77655_b("bootsBronze");
-      var10002 = material;
-      PlatinumHead = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 0)).func_77655_b("headPlatinum");
-      var10002 = material;
-      PlatinumPlate = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 1)).func_77655_b("bodyPlatinum");
-      var10002 = material;
-      PlatinumLegs = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 2)).func_77655_b("legsPlatinum");
-      var10002 = material;
-      PlatinumBoots = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 3)).func_77655_b("bootsPlatinum");
-      var10002 = material;
-      AmethystHead = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 0)).func_77655_b("headAmethyst");
-      var10002 = material;
-      AmethystPlate = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 1)).func_77655_b("bodyAmethyst");
-      var10002 = material;
-      AmethystLegs = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 2)).func_77655_b("legsAmethyst");
-      var10002 = material;
-      AmethystBoots = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 3)).func_77655_b("bootsAmethyst");
-      JadeHead = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 0)).func_77655_b("headJade");
-      JadePlate = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 1)).func_77655_b("bodyJade");
-      JadeLegs = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 2)).func_77655_b("legsJade");
-      JadeBoots = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 3)).func_77655_b("bootsJade");
-      var10002 = material;
-      OpalHead = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 0)).func_77655_b("headOpal");
-      var10002 = material;
-      OpalPlate = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 1)).func_77655_b("bodyOpal");
-      var10002 = material;
-      OpalLegs = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 2)).func_77655_b("legsOpal");
-      var10002 = material;
-      OpalBoots = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 3)).func_77655_b("bootsOpal");
-      GameRegistry.registerItem(BauxiteHead, BauxiteHead.func_77658_a());
-      GameRegistry.registerItem(BauxitePlate, BauxitePlate.func_77658_a());
-      GameRegistry.registerItem(BauxiteLegs, BauxiteLegs.func_77658_a());
-      GameRegistry.registerItem(BauxiteBoots, BauxiteBoots.func_77658_a());
-      GameRegistry.registerItem(ChromiteHead, ChromiteHead.func_77658_a());
-      GameRegistry.registerItem(ChromitePlate, ChromitePlate.func_77658_a());
-      GameRegistry.registerItem(ChromiteLegs, ChromiteLegs.func_77658_a());
-      GameRegistry.registerItem(ChromiteBoots, ChromiteBoots.func_77658_a());
-      GameRegistry.registerItem(FluoriteHead, FluoriteHead.func_77658_a());
-      GameRegistry.registerItem(FluoritePlate, FluoritePlate.func_77658_a());
-      GameRegistry.registerItem(FluoriteLegs, FluoriteLegs.func_77658_a());
-      GameRegistry.registerItem(FluoriteBoots, FluoriteBoots.func_77658_a());
-      GameRegistry.registerItem(LeadHead, LeadHead.func_77658_a());
-      GameRegistry.registerItem(LeadPlate, LeadPlate.func_77658_a());
-      GameRegistry.registerItem(LeadLegs, LeadLegs.func_77658_a());
-      GameRegistry.registerItem(LeadBoots, LeadBoots.func_77658_a());
-      GameRegistry.registerItem(SilverHead, SilverHead.func_77658_a());
-      GameRegistry.registerItem(SilverPlate, SilverPlate.func_77658_a());
-      GameRegistry.registerItem(SilverLegs, SilverLegs.func_77658_a());
-      GameRegistry.registerItem(SilverBoots, SilverBoots.func_77658_a());
-      GameRegistry.registerItem(BronzeHead, BronzeHead.func_77658_a());
-      GameRegistry.registerItem(BronzePlate, BronzePlate.func_77658_a());
-      GameRegistry.registerItem(BronzeLegs, BronzeLegs.func_77658_a());
-      GameRegistry.registerItem(BronzeBoots, BronzeBoots.func_77658_a());
-      GameRegistry.registerItem(PlatinumHead, PlatinumHead.func_77658_a());
-      GameRegistry.registerItem(PlatinumPlate, PlatinumPlate.func_77658_a());
-      GameRegistry.registerItem(PlatinumLegs, PlatinumLegs.func_77658_a());
-      GameRegistry.registerItem(PlatinumBoots, PlatinumBoots.func_77658_a());
-      GameRegistry.registerItem(AmethystHead, AmethystHead.func_77658_a());
-      GameRegistry.registerItem(AmethystPlate, AmethystPlate.func_77658_a());
-      GameRegistry.registerItem(AmethystLegs, AmethystLegs.func_77658_a());
-      GameRegistry.registerItem(AmethystBoots, AmethystBoots.func_77658_a());
-      GameRegistry.registerItem(JadeHead, JadeHead.func_77658_a());
-      GameRegistry.registerItem(JadePlate, JadePlate.func_77658_a());
-      GameRegistry.registerItem(JadeLegs, JadeLegs.func_77658_a());
-      GameRegistry.registerItem(JadeBoots, JadeBoots.func_77658_a());
-      GameRegistry.registerItem(OpalHead, OpalHead.func_77658_a());
-      GameRegistry.registerItem(OpalPlate, OpalPlate.func_77658_a());
-      GameRegistry.registerItem(OpalLegs, OpalLegs.func_77658_a());
-      GameRegistry.registerItem(OpalBoots, OpalBoots.func_77658_a());
-      */
-      
-      
-      BauxiteHead = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 0)).setUnlocalizedName("headBauxite");
-      var10002 = material;
-      BauxitePlate = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 1)).setUnlocalizedName("bodyBauxite");
-      var10002 = material;
-      BauxiteLegs = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 2)).setUnlocalizedName("legsBauxite");
-      var10002 = material;
-      BauxiteBoots = (new BauxiteArmor(ArmorMaterial.BAUXITEA, RenderBauxiteArmor, 3)).setUnlocalizedName("bootsBauxite");
-      var10002 = material;
-      ChromiteHead = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 0)).setUnlocalizedName("headChromite");
-      var10002 = material;
-      ChromitePlate = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 1)).setUnlocalizedName("bodyChromite");
-      var10002 = material;
-      ChromiteLegs = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 2)).setUnlocalizedName("legsChromite");
-      var10002 = material;
-      ChromiteBoots = (new ChromiteArmor(ArmorMaterial.CHROMITEA, RenderChromiteArmor, 3)).setUnlocalizedName("bootsChromite");
-      var10002 = material;
-      FluoriteHead = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 0)).setUnlocalizedName("headFluorite");
-      var10002 = material;
-      FluoritePlate = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 1)).setUnlocalizedName("bodyFluorite");
-      var10002 = material;
-      FluoriteLegs = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 2)).setUnlocalizedName("legsFluorite");
-      var10002 = material;
-      FluoriteBoots = (new FluoriteArmor(ArmorMaterial.FLUORITEA, RenderFluoriteArmor, 3)).setUnlocalizedName("bootsFluorite");
-      var10002 = material;
-      LeadHead = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 0)).setUnlocalizedName("headLead");
-      var10002 = material;
-      LeadPlate = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 1)).setUnlocalizedName("bodyLead");
-      var10002 = material;
-      LeadLegs = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 2)).setUnlocalizedName("legsLead");
-      var10002 = material;
-      LeadBoots = (new LeadArmor(ArmorMaterial.BRONZEA, RenderLeadArmor, 3)).setUnlocalizedName("bootsLead");
-      var10002 = material;
-      SilverHead = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 0)).setUnlocalizedName("headSilver");
-      var10002 = material;
-      SilverPlate = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 1)).setUnlocalizedName("bodySilver");
-      var10002 = material;
-      SilverLegs = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 2)).setUnlocalizedName("legsSilver");
-      var10002 = material;
-      SilverBoots = (new SilverArmor(ArmorMaterial.SILVERA, RenderSilverArmor, 3)).setUnlocalizedName("bootsSilver");
-      var10002 = material;
-      BronzeHead = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 0)).setUnlocalizedName("headBronze");
-      var10002 = material;
-      BronzePlate = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 1)).setUnlocalizedName("bodyBronze");
-      var10002 = material;
-      BronzeLegs = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 2)).setUnlocalizedName("legsBronze");
-      var10002 = material;
-      BronzeBoots = (new BronzeArmor(ArmorMaterial.BRONZEA, RenderBronzeArmor, 3)).setUnlocalizedName("bootsBronze");
-      var10002 = material;
-      PlatinumHead = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 0)).setUnlocalizedName("headPlatinum");
-      var10002 = material;
-      PlatinumPlate = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 1)).setUnlocalizedName("bodyPlatinum");
-      var10002 = material;
-      PlatinumLegs = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 2)).setUnlocalizedName("legsPlatinum");
-      var10002 = material;
-      PlatinumBoots = (new PlatinumArmor(ArmorMaterial.PLATINUMA, RenderPlatinumArmor, 3)).setUnlocalizedName("bootsPlatinum");
-      var10002 = material;
-      AmethystHead = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 0)).setUnlocalizedName("headAmethyst");
-      var10002 = material;
-      AmethystPlate = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 1)).setUnlocalizedName("bodyAmethyst");
-      var10002 = material;
-      AmethystLegs = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 2)).setUnlocalizedName("legsAmethyst");
-      var10002 = material;
-      AmethystBoots = (new AmethystArmor(ArmorMaterial.AMETHYSTA, RenderAmethystArmor, 3)).setUnlocalizedName("bootsAmethyst");
-      JadeHead = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 0)).setUnlocalizedName("headJade");
-      JadePlate = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 1)).setUnlocalizedName("bodyJade");
-      JadeLegs = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 2)).setUnlocalizedName("legsJade");
-      JadeBoots = (new JadeArmor(net.minecraft.item.ItemArmor.ArmorMaterial.IRON, RenderJadeArmor, 3)).setUnlocalizedName("bootsJade");
-      var10002 = material;
-      OpalHead = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 0)).setUnlocalizedName("headOpal");
-      var10002 = material;
-      OpalPlate = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 1)).setUnlocalizedName("bodyOpal");
-      var10002 = material;
-      OpalLegs = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 2)).setUnlocalizedName("legsOpal");
-      var10002 = material;
-      OpalBoots = (new OpalArmor(ArmorMaterial.OPALA, RenderOpalArmor, 3)).setUnlocalizedName("bootsOpal");
-      GameRegistry.registerItem(BauxiteHead, BauxiteHead.setUnlocalizedName());
-      GameRegistry.registerItem(BauxitePlate, BauxitePlate.setUnlocalizedName());
-      GameRegistry.registerItem(BauxiteLegs, BauxiteLegs.setUnlocalizedName());
-      GameRegistry.registerItem(BauxiteBoots, BauxiteBoots.setUnlocalizedName());
-      GameRegistry.registerItem(ChromiteHead, ChromiteHead.setUnlocalizedName());
-      GameRegistry.registerItem(ChromitePlate, ChromitePlate.setUnlocalizedName());
-      GameRegistry.registerItem(ChromiteLegs, ChromiteLegs.setUnlocalizedName());
-      GameRegistry.registerItem(ChromiteBoots, ChromiteBoots.setUnlocalizedName());
-      GameRegistry.registerItem(FluoriteHead, FluoriteHead.setUnlocalizedName());
-      GameRegistry.registerItem(FluoritePlate, FluoritePlate.setUnlocalizedName());
-      GameRegistry.registerItem(FluoriteLegs, FluoriteLegs.setUnlocalizedName());
-      GameRegistry.registerItem(FluoriteBoots, FluoriteBoots.setUnlocalizedName());
-      GameRegistry.registerItem(LeadHead, LeadHead.setUnlocalizedName());
-      GameRegistry.registerItem(LeadPlate, LeadPlate.setUnlocalizedName());
-      GameRegistry.registerItem(LeadLegs, LeadLegs.setUnlocalizedName());
-      GameRegistry.registerItem(LeadBoots, LeadBoots.setUnlocalizedName());
-      GameRegistry.registerItem(SilverHead, SilverHead.setUnlocalizedName());
-      GameRegistry.registerItem(SilverPlate, SilverPlate.setUnlocalizedName());
-      GameRegistry.registerItem(SilverLegs, SilverLegs.setUnlocalizedName());
-      GameRegistry.registerItem(SilverBoots, SilverBoots.setUnlocalizedName());
-      GameRegistry.registerItem(BronzeHead, BronzeHead.setUnlocalizedName());
-      GameRegistry.registerItem(BronzePlate, BronzePlate.setUnlocalizedName());
-      GameRegistry.registerItem(BronzeLegs, BronzeLegs.setUnlocalizedName());
-      GameRegistry.registerItem(BronzeBoots, BronzeBoots.setUnlocalizedName());
-      GameRegistry.registerItem(PlatinumHead, PlatinumHead.setUnlocalizedName());
-      GameRegistry.registerItem(PlatinumPlate, PlatinumPlate.setUnlocalizedName());
-      GameRegistry.registerItem(PlatinumLegs, PlatinumLegs.setUnlocalizedName());
-      GameRegistry.registerItem(PlatinumBoots, PlatinumBoots.setUnlocalizedName());
-      GameRegistry.registerItem(AmethystHead, AmethystHead.setUnlocalizedName());
-      GameRegistry.registerItem(AmethystPlate, AmethystPlate.setUnlocalizedName());
-      GameRegistry.registerItem(AmethystLegs, AmethystLegs.setUnlocalizedName());
-      GameRegistry.registerItem(AmethystBoots, AmethystBoots.setUnlocalizedName());
-      GameRegistry.registerItem(JadeHead, JadeHead.setUnlocalizedName());
-      GameRegistry.registerItem(JadePlate, JadePlate.setUnlocalizedName());
-      GameRegistry.registerItem(JadeLegs, JadeLegs.setUnlocalizedName());
-      GameRegistry.registerItem(JadeBoots, JadeBoots.setUnlocalizedName());
-      GameRegistry.registerItem(OpalHead, OpalHead.setUnlocalizedName());
-      GameRegistry.registerItem(OpalPlate, OpalPlate.setUnlocalizedName());
-      GameRegistry.registerItem(OpalLegs, OpalLegs.setUnlocalizedName());
-      GameRegistry.registerItem(OpalBoots, OpalBoots.setUnlocalizedName());
+      // Registration order matches the original release so numeric item IDs stay stable.
+      // NOTE: lead uses the bronze material and jade the vanilla iron material,
+      // exactly like the original mod.
+      registerSet("Bauxite",
+            new Item[]{new BauxiteArmor(ArmorMaterial.BAUXITEA, renderBauxite, 0),
+                  new BauxiteArmor(ArmorMaterial.BAUXITEA, renderBauxite, 1),
+                  new BauxiteArmor(ArmorMaterial.BAUXITEA, renderBauxite, 2),
+                  new BauxiteArmor(ArmorMaterial.BAUXITEA, renderBauxite, 3)});
+      registerSet("Chromite",
+            new Item[]{new ChromiteArmor(ArmorMaterial.CHROMITEA, renderChromite, 0),
+                  new ChromiteArmor(ArmorMaterial.CHROMITEA, renderChromite, 1),
+                  new ChromiteArmor(ArmorMaterial.CHROMITEA, renderChromite, 2),
+                  new ChromiteArmor(ArmorMaterial.CHROMITEA, renderChromite, 3)});
+      registerSet("Fluorite",
+            new Item[]{new FluoriteArmor(ArmorMaterial.FLUORITEA, renderFluorite, 0),
+                  new FluoriteArmor(ArmorMaterial.FLUORITEA, renderFluorite, 1),
+                  new FluoriteArmor(ArmorMaterial.FLUORITEA, renderFluorite, 2),
+                  new FluoriteArmor(ArmorMaterial.FLUORITEA, renderFluorite, 3)});
+      registerSet("Lead",
+            new Item[]{new LeadArmor(ArmorMaterial.BRONZEA, renderLead, 0),
+                  new LeadArmor(ArmorMaterial.BRONZEA, renderLead, 1),
+                  new LeadArmor(ArmorMaterial.BRONZEA, renderLead, 2),
+                  new LeadArmor(ArmorMaterial.BRONZEA, renderLead, 3)});
+      registerSet("Silver",
+            new Item[]{new SilverArmor(ArmorMaterial.SILVERA, renderSilver, 0),
+                  new SilverArmor(ArmorMaterial.SILVERA, renderSilver, 1),
+                  new SilverArmor(ArmorMaterial.SILVERA, renderSilver, 2),
+                  new SilverArmor(ArmorMaterial.SILVERA, renderSilver, 3)});
+      registerSet("Bronze",
+            new Item[]{new BronzeArmor(ArmorMaterial.BRONZEA, renderBronze, 0),
+                  new BronzeArmor(ArmorMaterial.BRONZEA, renderBronze, 1),
+                  new BronzeArmor(ArmorMaterial.BRONZEA, renderBronze, 2),
+                  new BronzeArmor(ArmorMaterial.BRONZEA, renderBronze, 3)});
+      registerSet("Platinum",
+            new Item[]{new PlatinumArmor(ArmorMaterial.PLATINUMA, renderPlatinum, 0),
+                  new PlatinumArmor(ArmorMaterial.PLATINUMA, renderPlatinum, 1),
+                  new PlatinumArmor(ArmorMaterial.PLATINUMA, renderPlatinum, 2),
+                  new PlatinumArmor(ArmorMaterial.PLATINUMA, renderPlatinum, 3)});
+      registerSet("Amethyst",
+            new Item[]{new AmethystArmor(ArmorMaterial.AMETHYSTA, renderAmethyst, 0),
+                  new AmethystArmor(ArmorMaterial.AMETHYSTA, renderAmethyst, 1),
+                  new AmethystArmor(ArmorMaterial.AMETHYSTA, renderAmethyst, 2),
+                  new AmethystArmor(ArmorMaterial.AMETHYSTA, renderAmethyst, 3)});
+      registerSet("Jade",
+            new Item[]{new JadeArmor(ItemArmor.ArmorMaterial.IRON, renderJade, 0),
+                  new JadeArmor(ItemArmor.ArmorMaterial.IRON, renderJade, 1),
+                  new JadeArmor(ItemArmor.ArmorMaterial.IRON, renderJade, 2),
+                  new JadeArmor(ItemArmor.ArmorMaterial.IRON, renderJade, 3)});
+      registerSet("Opal",
+            new Item[]{new OpalArmor(ArmorMaterial.OPALA, renderOpal, 0),
+                  new OpalArmor(ArmorMaterial.OPALA, renderOpal, 1),
+                  new OpalArmor(ArmorMaterial.OPALA, renderOpal, 2),
+                  new OpalArmor(ArmorMaterial.OPALA, renderOpal, 3)});
+   }
+
+   /** Names, registers and exposes one armor set (helmet, chestplate, leggings, boots). */
+   private static void registerSet(String name, Item[] pieces) {
+      String[] piecePrefixes = {"head", "body", "legs", "boots"};
+      String[] fieldNames = {name + "Head", name + "Plate", name + "Legs", name + "Boots"};
+      for (int i = 0; i < pieces.length; i++) {
+         pieces[i].setUnlocalizedName(piecePrefixes[i] + name);
+         GameRegistry.registerItem(pieces[i], pieces[i].getUnlocalizedName());
+         try {
+            MinersArmor.class.getField(fieldNames[i]).set(null, pieces[i]);
+         } catch (ReflectiveOperationException e) {
+            throw new RuntimeException("Missing field MinersArmor." + fieldNames[i], e);
+         }
+      }
    }
 
    static {
-      RenderBauxiteArmor = proxy.addArmor("bauxite");
-      RenderChromiteArmor = proxy.addArmor("chromite");
-      RenderBronzeArmor = proxy.addArmor("bronze");
-      RenderFluoriteArmor = proxy.addArmor("fluorite");
-      RenderLeadArmor = proxy.addArmor("lead");
-      RenderPlatinumArmor = proxy.addArmor("platinum");
-      RenderSilverArmor = proxy.addArmor("silver");
-      RenderAmethystArmor = proxy.addArmor("amethyst");
-      RenderJadeArmor = proxy.addArmor("jade");
-      RenderOpalArmor = proxy.addArmor("opal");
+      renderBauxite = MinersHeaven.proxy.addArmor("bauxite");
+      renderChromite = MinersHeaven.proxy.addArmor("chromite");
+      renderBronze = MinersHeaven.proxy.addArmor("bronze");
+      renderFluorite = MinersHeaven.proxy.addArmor("fluorite");
+      renderLead = MinersHeaven.proxy.addArmor("lead");
+      renderPlatinum = MinersHeaven.proxy.addArmor("platinum");
+      renderSilver = MinersHeaven.proxy.addArmor("silver");
+      renderAmethyst = MinersHeaven.proxy.addArmor("amethyst");
+      renderJade = MinersHeaven.proxy.addArmor("jade");
+      renderOpal = MinersHeaven.proxy.addArmor("opal");
    }
 }

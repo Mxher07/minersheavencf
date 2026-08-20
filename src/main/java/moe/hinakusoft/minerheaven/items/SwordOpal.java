@@ -15,8 +15,8 @@ public class SwordOpal extends Sword {
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister icon) {
-      super.func_94581_a(icon);
+   public void registerIcons(IIconRegister icon) {
+      super.registerIcons(icon);
    }
 
    public boolean hasEffect(ItemStack par1ItemStack, int pass) {
@@ -24,8 +24,8 @@ public class SwordOpal extends Sword {
    }
 
    public boolean onLeftClickEntity(ItemStack stack, EntityPlayer player, Entity entity) {
-      entity.func_70015_d(5);
-      entity.field_70181_x = 2.0D;
+      entity.setFire(5);
+      entity.motionY = 2.0D;
       return true;
    }
 }

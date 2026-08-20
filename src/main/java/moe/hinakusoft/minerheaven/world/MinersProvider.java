@@ -10,35 +10,35 @@ import net.minecraft.world.biome.WorldChunkManagerHell;
 import net.minecraft.world.chunk.IChunkProvider;
 
 public class MinersProvider extends WorldProvider {
-   public void func_76572_b() {
-      this.field_76578_c = new WorldChunkManagerHell(MinersHeaven.MineBiome, 0.0F);
-      this.field_76576_e = true;
-      this.field_76574_g = 10;
+   public void registerWorldChunkManager() {
+      this.worldChunkMgr = new WorldChunkManagerHell(MinersHeaven.MineBiome, 0.0F);
+      this.hasNoSky = true;
+      this.dimensionId = 10;
    }
 
    @SideOnly(Side.CLIENT)
-   public Vec3 func_76562_b(float p_76562_1_, float p_76562_2_) {
-      return Vec3.func_72443_a(0.20000000298023224D, 0.029999999329447746D, 0.029999999329447746D);
+   public Vec3 getFogColor(float celestialAngle, float partialTicks) {
+      return Vec3.createVectorHelper(0.20000000298023224D, 0.029999999329447746D, 0.029999999329447746D);
    }
 
-   public IChunkProvider func_76555_c() {
-      return new ChunkProviderMiners(this.field_76579_a, this.field_76579_a.func_72905_C());
+   public IChunkProvider createChunkGenerator() {
+      return new ChunkProviderMiners(this.worldObj, this.worldObj.getSeed());
    }
 
-   public boolean func_76569_d() {
+   public boolean isSurfaceWorld() {
       return false;
    }
 
-   public boolean func_76567_e() {
+   public boolean canRespawnHere() {
       return false;
    }
 
    @SideOnly(Side.CLIENT)
-   public boolean func_76568_b(int par1, int par2) {
+   public boolean doesXZShowFog(int par1, int par2) {
       return false;
    }
 
-   public String func_80007_l() {
+   public String getDimensionName() {
       return "Miner\'s Heaven";
    }
 }

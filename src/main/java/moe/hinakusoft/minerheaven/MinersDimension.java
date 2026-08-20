@@ -6,7 +6,7 @@ import moe.hinakusoft.minerheaven.world.BlockPortalFire;
 import moe.hinakusoft.minerheaven.world.ItemIgniter;
 import moe.hinakusoft.minerheaven.world.MinersOldProvider;
 import moe.hinakusoft.minerheaven.world.MinersProvider;
-import moe.hinakusoft.minerheaven.world.oldModPortal;
+import moe.hinakusoft.minerheaven.world.OldModPortal;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.item.Item;
 import net.minecraftforge.common.DimensionManager;
@@ -15,36 +15,24 @@ public class MinersDimension extends MinersHeaven {
    public static Item PortalIgniter;
    public static BlockModPortal modPortal;
    public static BlockPortalFire portalFire;
-   public static oldModPortal oldPortal;
-/*
-   public static void registerItemAndBlocks() {
-      portalFire = (BlockPortalFire)(new BlockPortalFire()).func_149715_a(1.0F).func_149663_c("FirePortal");
-      modPortal = (BlockModPortal)(new BlockModPortal()).func_149715_a(1.0F).func_149663_c("ModPortal");
-      PortalIgniter = (new ItemIgniter()).func_77637_a(modTab).func_77655_b("portalIgniter");
-      oldPortal = (oldModPortal)(new oldModPortal()).func_149715_a(1.0F).func_149663_c("oldPortal");
-      GameRegistry.registerBlock(modPortal, modPortal.func_149739_a());
-      GameRegistry.registerBlock(portalFire, portalFire.func_149739_a());
-      GameRegistry.registerItem(PortalIgniter, PortalIgniter.func_77658_a());
-      GameRegistry.registerBlock(oldPortal, oldPortal.func_149739_a());
-   }
-*/
+   public static OldModPortal oldPortal;
 
     public static void registerItemAndBlocks() {
     portalFire = (BlockPortalFire)(new BlockPortalFire())
-        .setLightOpacity(1)
-        .setUnlocalizedName("FirePortal");
+        .setLightLevel(1.0F)
+        .setBlockName("FirePortal");
     
     modPortal = (BlockModPortal)(new BlockModPortal())
-        .setLightOpacity(1)
-        .setUnlocalizedName("ModPortal");
+        .setLightLevel(1.0F)
+        .setBlockName("ModPortal");
     
     PortalIgniter = (new ItemIgniter())
         .setCreativeTab(modTab)
         .setUnlocalizedName("portalIgniter");
     
-    oldPortal = (oldModPortal)(new oldModPortal())
-        .setLightOpacity(1)
-        .setUnlocalizedName("oldPortal");
+    oldPortal = (OldModPortal)(new OldModPortal())
+        .setLightLevel(1.0F)
+        .setBlockName("oldPortal");
     
     GameRegistry.registerBlock(modPortal, modPortal.getUnlocalizedName());
     GameRegistry.registerBlock(portalFire, portalFire.getUnlocalizedName());

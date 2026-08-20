@@ -11,7 +11,7 @@ public class IngotBronze extends Ingot {
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister icon) {
-      super.func_94581_a(icon);
+   public void registerIcons(IIconRegister icon) {
+      super.registerIcons(icon);
    }
 }

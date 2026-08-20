@@ -13,17 +13,17 @@ import net.minecraft.item.ItemArmor.ArmorMaterial;
 public class FluoriteArmor extends ItemArmor {
    public FluoriteArmor(ArmorMaterial material, int render, int type) {
       super(material, render, type);
-      this.func_77637_a(MinersHeaven.modTab);
+      this.setCreativeTab(MinersHeaven.modTab);
    }
 
    public String getArmorTexture(ItemStack stack, Entity entity, int slot, String type) {
-      return stack.func_77973_b() != MinersArmor.FluoriteHead && stack.func_77973_b() != MinersArmor.FluoritePlate && stack.func_77973_b() != MinersArmor.FluoriteBoots?(stack.func_77973_b() == MinersArmor.FluoriteLegs?"miners:textures/models/armor/fluorite_2.png":null):"miners:textures/models/armor/fluorite_1.png";
+      return stack.getItem() != MinersArmor.FluoriteHead && stack.getItem() != MinersArmor.FluoritePlate && stack.getItem() != MinersArmor.FluoriteBoots?(stack.getItem() == MinersArmor.FluoriteLegs?"miners:textures/models/armor/fluorite_2.png":null):"miners:textures/models/armor/fluorite_1.png";
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister reg) {
+   public void registerIcons(IIconRegister reg) {
       if(this == MinersArmor.FluoriteHead || this == MinersArmor.FluoritePlate || this == MinersArmor.FluoriteLegs || this == MinersArmor.FluoriteBoots) {
-         this.field_77791_bV = reg.func_94245_a("miners:" + this.func_77658_a().substring(5));
+         this.itemIcon = reg.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
       }
 
    }

@@ -21,28 +21,28 @@ import net.minecraftforge.common.ISpecialArmor.ArmorProperties;
 public class OpalArmor extends ItemArmor implements ISpecialArmor {
    public OpalArmor(ArmorMaterial material, int render, int type) {
       super(material, render, type);
-      this.func_77637_a(MinersHeaven.modTab);
+      this.setCreativeTab(MinersHeaven.modTab);
    }
 
    public String getArmorTexture(ItemStack stack, Entity entity, int slot, String type) {
-      return stack.func_77973_b() != MinersArmor.OpalHead && stack.func_77973_b() != MinersArmor.OpalPlate && stack.func_77973_b() != MinersArmor.OpalBoots?(stack.func_77973_b() == MinersArmor.OpalLegs?"miners:textures/models/armor/opal_2.png":null):"miners:textures/models/armor/opal_1.png";
+      return stack.getItem() != MinersArmor.OpalHead && stack.getItem() != MinersArmor.OpalPlate && stack.getItem() != MinersArmor.OpalBoots?(stack.getItem() == MinersArmor.OpalLegs?"miners:textures/models/armor/opal_2.png":null):"miners:textures/models/armor/opal_1.png";
    }
 
    public void onArmorTick(World world, EntityPlayer player, ItemStack armor) {
-      if(armor.func_77973_b().equals(MinersArmor.OpalHead)) {
-         player.func_70690_d(new PotionEffect(Potion.field_76439_r.field_76415_H, 100, 1));
+      if(armor.getItem().equals(MinersArmor.OpalHead)) {
+         player.addPotionEffect(new PotionEffect(Potion.nightVision.id, 100, 1));
       }
 
-      if(armor.func_77973_b().equals(MinersArmor.OpalPlate)) {
-         player.func_70690_d(new PotionEffect(Potion.field_76428_l.field_76415_H, 100, 2));
+      if(armor.getItem().equals(MinersArmor.OpalPlate)) {
+         player.addPotionEffect(new PotionEffect(Potion.regeneration.id, 100, 2));
       }
 
-      if(armor.func_77973_b().equals(MinersArmor.OpalLegs)) {
-         player.func_70690_d(new PotionEffect(Potion.field_76424_c.field_76415_H, 100, 2));
+      if(armor.getItem().equals(MinersArmor.OpalLegs)) {
+         player.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 100, 2));
       }
 
-      if(armor.func_77973_b().equals(MinersArmor.OpalBoots)) {
-         player.func_70690_d(new PotionEffect(Potion.field_76430_j.field_76415_H, 100, 3));
+      if(armor.getItem().equals(MinersArmor.OpalBoots)) {
+         player.addPotionEffect(new PotionEffect(Potion.jump.id, 100, 3));
       }
 
    }
@@ -52,9 +52,9 @@ public class OpalArmor extends ItemArmor implements ISpecialArmor {
    }
 
    @SideOnly(Side.CLIENT)
-   public void func_94581_a(IIconRegister reg) {
+   public void registerIcons(IIconRegister reg) {
       if(this == MinersArmor.OpalHead || this == MinersArmor.OpalPlate || this == MinersArmor.OpalLegs || this == MinersArmor.OpalBoots) {
-         this.field_77791_bV = reg.func_94245_a("miners:" + this.func_77658_a().substring(5));
+         this.itemIcon = reg.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
       }
 
    }
@@ -68,6 +68,6 @@ public class OpalArmor extends ItemArmor implements ISpecialArmor {
    }
 
    public void damageArmor(EntityLivingBase entity, ItemStack stack, DamageSource source, int damage, int slot) {
-      stack.func_77972_a((int)((double)damage / 0.5D), entity);
+      stack.damageItem((int)((double)damage / 0.5D), entity);
    }
 }
