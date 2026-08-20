@@ -14,7 +14,7 @@ public class OreTin extends Ore {
 
 public class OreTin extends Ore {
     public OreTin() {
-        super(Material.ground);
+        super(Material.rock);
         this.setHarvestLevel("pickaxe", 1);
         OreDictionary.registerOre("oreTin", this);
         //support for industrial mods ---wurozaye

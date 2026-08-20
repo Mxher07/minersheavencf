@@ -5,6 +5,7 @@ import net.minecraft.block.material.Material;
 
 public class OreGypsum extends Ore {
    public OreGypsum() {
-      super(Material.field_151576_e);
+      super(Material.rock);
    }
 }
+

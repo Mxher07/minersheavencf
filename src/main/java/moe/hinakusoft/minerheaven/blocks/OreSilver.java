@@ -13,7 +13,7 @@ public class OreSilver extends Ore {
 */
 public class OreSilver extends Ore {
     public OreSilver() {
-        super(Material.ground);
+        super(Material.rock);
         this.setHarvestLevel("pickaxe", 2);
         OreDictionary.registerOre("oreSilver", this);
     }

@@ -14,7 +14,7 @@ public class OrePlatinum extends Ore {
 
 public class OrePlatinum extends Ore {
     public OrePlatinum() {
-        super(Material.ground);
+        super(Material.rock);
         this.setHarvestLevel("pickaxe", 3);
         OreDictionary.registerOre("orePlatinum", this);
     }

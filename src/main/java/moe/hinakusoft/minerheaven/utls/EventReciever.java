@@ -20,7 +20,7 @@ public class EventReciever {
       this.handleLeggings(event.player);
       this.handleBoots(event.player);
    }
-
+/*
    private void handleHelmets(EntityPlayer player) {
       if(player.func_82169_q(3) != null) {
          ItemStack helmets = player.func_82169_q(3);
@@ -68,4 +68,49 @@ public class EventReciever {
       }
 
    }
+   */
+   
+   private void handleHelmets(EntityPlayer player) {
+   if(player.getCurrentArmor(3) != null) {
+      ItemStack helmets = player.getCurrentArmor(3);
+      Item var10000 = helmets.getItem();
+      MinersArmor var10001 = this.armor;
+      if(var10000 == MinersArmor.OpalHead) {
+         player.addPotionEffect(new PotionEffect(Potion.nightVision.id, 5, 1));
+      }
+   }
+}
+
+private void handleChestplates(EntityPlayer player) {
+   if(player.getCurrentArmor(2) != null) {
+      ItemStack helmets = player.getCurrentArmor(2);
+      Item var10000 = helmets.getItem();
+      MinersArmor var10001 = this.armor;
+      if(var10000 == MinersArmor.OpalHead) {
+         player.addPotionEffect(new PotionEffect(Potion.fireResistance.id, 5, 2));
+      }
+   }
+}
+
+private void handleLeggings(EntityPlayer player) {
+   if(player.getCurrentArmor(1) != null) {
+      ItemStack helmets = player.getCurrentArmor(1);
+      Item var10000 = helmets.getItem();
+      MinersArmor var10001 = this.armor;
+      if(var10000 == MinersArmor.OpalHead) {
+         player.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 5, 2));
+      }
+   }
+}
+
+private void handleBoots(EntityPlayer player) {
+   if(player.getCurrentArmor(0) != null) {
+      ItemStack helmets = player.getCurrentArmor(0);
+      Item var10000 = helmets.getItem();
+      MinersArmor var10001 = this.armor;
+      if(var10000 == MinersArmor.OpalHead) {
+         player.addPotionEffect(new PotionEffect(Potion.jump.id, 5, 3));
+      }
+   }
+}
 }

@@ -9,11 +9,16 @@ import net.minecraft.block.Block;
 
 public class LangRegistry {
    private static ArrayList<String> blocknames = new ArrayList();
-
+/*
    public static void registerBlock(Block block, String name) {
       GameRegistry.registerBlock(block, block.func_149739_a());
       blocknames.add(block.func_149739_a() + "=" + name);
    }
+*/
+    public static void registerBlock(Block block, String name) {
+   GameRegistry.registerBlock(block, block.getUnlocalizedName());
+   blocknames.add(block.getUnlocalizedName() + "=" + name);
+}
 
    public static class ThreadCreateLang extends Thread {
       public ThreadCreateLang(File file) {

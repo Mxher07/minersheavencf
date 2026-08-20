@@ -5,7 +5,7 @@ import net.minecraft.block.material.Material;
 
 public class OreChromite extends Ore {
    public OreChromite() {
-      super(Material.field_151576_e);
+      super(Material.rock);
       this.setHarvestLevel("ItemPickaxe", 2);
    }
 }
