@@ -1,0 +1,152 @@
+tile.oreBauxite.name=Bauxite Ore
+tile.oreChromite.name=Chromite Ore
+tile.oreFluorite.name=Fluorite Ore
+tile.oreLead.name=Lead Ore
+tile.oreCopper.name=Copper Ore
+tile.oreTin.name=Tin Ore
+tile.orePlatinum.name=Platinum Ore
+tile.oreAmethyst.name=Amethyst Ore
+tile.oreJade.name=Jade Ore
+tile.oreSilver.name=Silver Ore
+tile.oreOpal.name=Opal Ore
+tile.oreMystery.name=Mystery Ore
+
+tile.Bauxite.name=Block of Bauxite 
+tile.Chromite.name=Block of Chromite 
+tile.Fluorite.name=Block of Fluorite 
+tile.Lead.name=Block of Lead 
+tile.Bronze.name=Block of Bronze
+tile.Platinum.name=Block of Platinum 
+tile.Amethyst.name=Block of Amethyst 
+tile.Jade.name=Block of Jade 
+tile.Silver.name=Block of Silver
+tile.Opal.name=Block of Opal  
+
+tile.oreGypsum.name=Gypsum Ore
+tile.Gypsum.name=Block of Gypsum
+
+item.IBauxite.name=Bauxite Ingot
+item.IChromite.name=Chromite Ingot
+item.IFluorite.name=Fluorite Ingot
+item.ILead.name=Lead Ingot
+item.ISilver.name=Silver Ingot
+item.DCopper.name=Copper Dust
+item.IPlatinum.name=Platinum Ingot
+item.DTin.name=Tin Dust
+item.IBronze.name=Bronze Ingot
+item.DBronze.name=Bronze Dust
+item.IGypsum.name=Gypsum Ingot
+item.IAmethyst.name=Amethyst Ingot
+item.IJade.name=Jade Ingot
+
+item.GOpal.name=Opal
+
+item.SBauxite.name=Bauxite Sword
+item.SChromite.name=Chromite Sword
+item.SFluorite.name=Fluorite Sword
+item.SLead.name=Lead Sword
+item.SSilver.name=Silver Sword
+item.SPlatinum.name=Platinum Sword
+item.SBronze.name=Bronze Sword
+item.SAmethyst.name=Amethyst Sword
+item.SJade.name=Jade Sword
+item.SOpal.name=Opal Sword
+
+item.PBauxite.name=Bauxite Pickaxe
+item.PChromite.name=Chromite Pickaxe
+item.PFluorite.name=Fluorite Pickaxe
+item.PLead.name=Lead Pickaxe
+item.PSilver.name=Silver Pickaxe
+item.PPlatinum.name=Platinum Pickaxe
+item.PBronze.name=Bronze Pickaxe
+item.PAmethyst.name=Amethyst Pickaxe
+item.PJade.name=Jade Pickaxe
+item.POpal.name=Opal Pickaxe
+
+item.ShBauxite.name=Bauxite Shovel
+item.ShChromite.name=Chromite Shovel
+item.ShFluorite.name=Fluorite Shovel
+item.ShLead.name=Lead Shovel
+item.ShSilver.name=Silver Shovel
+item.ShPlatinum.name=Platinum Shovel
+item.ShBronze.name=Bronze Shovel
+item.ShAmethyst.name=Amethyst Shovel
+item.ShJade.name=Jade Shovel
+item.ShOpal.name=Opal Shovel
+
+item.ABauxite.name=Bauxite Axe
+item.AChromite.name=Chromite Axe
+item.AFluorite.name=Fluorite Axe
+item.ALead.name=Lead Axe
+item.ASilver.name=Silver Axe
+item.APlatinum.name=Platinum Axe
+item.ABronze.name=Bronze Axe
+item.AAmethyst.name=Amethyst Axe
+item.AOpal.name=Opal Axe
+
+item.HBauxite.name=Bauxite Hoe
+item.HChromite.name=Chromite Hoe
+item.HFluorite.name=Fluorite Hoe
+item.HLead.name=Lead Hoe
+item.HSilver.name=Silver Hoe
+item.HPlatinum.name=Platinum Hoe
+item.HBronze.name=Bronze Hoe
+item.HAmethyst.name=Amethyst Hoe
+item.HJade.name=Jade Hoe
+item.HOpal.name=Opal Hoe
+
+tile.FirePortal.name=DO_NOT_TOUCH
+tile.ModPortal.name=DO_NOT_TOUCH_AS_WELL
+item.portalIgniter.name=Portal Igniter
+
+item.headBauxite.name=Bauxite Helmet
+item.bodyBauxite.name=Bauxite Chestplate
+item.legsBauxite.name=Bauxite Leggings
+item.bootsBauxite.name=Bauxite Boots
+
+item.headChromite.name=Chromite Helmet
+item.bodyChromite.name=Chromite Chestplate
+item.legsChromite.name=Chromite Leggings
+item.bootsChromite.name=Chromite Boots
+
+item.headFluorite.name=Fluorite Helmet
+item.bodyFluorite.name=Fluorite Chestplate
+item.legsFluorite.name=Fluorite Leggings
+item.bootsFluorite.name=Fluorite Boots
+
+item.headLead.name=Lead Helmet
+item.bodyLead.name=Lead Chestplate
+item.legsLead.name=Lead Leggings
+item.bootsLead.name=Lead Boots
+
+item.headSilver.name=Silver Helmet
+item.bodySilver.name=Silver Chestplate
+item.legsSilver.name=Silver Leggings
+item.bootsSilver.name=Silver Boots
+
+item.headBronze.name=Bronze Helmet
+item.bodyBronze.name=Bronze Chestplate
+item.legsBronze.name=Bronze Leggings
+item.bootsBronze.name=Bronze Boots
+
+item.headPlatinum.name=Platinum Helmet
+item.bodyPlatinum.name=Platinum Chestplate
+item.legsPlatinum.name=Platinum Leggings
+item.bootsPlatinum.name=Platinum Boots
+
+item.headAmethyst.name=Amethyst Helmet
+item.bodyAmethyst.name=Amethyst Chestplate
+item.legsAmethyst.name=Amethyst Leggings
+item.bootsAmethyst.name=Amethyst Boots
+
+item.headJade.name=Jade Helmet
+item.bodyJade.name=Jade Chestplate
+item.legsJade.name=Jade Leggings
+item.bootsJade.name=Jade Boots
+
+item.headOpal.name=Opal Helmet
+item.bodyOpal.name=Opal Chestplate
+item.legsOpal.name=Opal Leggings
+item.bootsOpal.name=Opal Boots
+
+itemGroup.Miner's Heaven=Miner's Heaven
