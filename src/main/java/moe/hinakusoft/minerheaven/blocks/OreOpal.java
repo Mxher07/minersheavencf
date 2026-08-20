@@ -20,7 +20,7 @@ public class OreOpal extends Ore {
    }
 
    @SideOnly(Side.CLIENT)
-   public void registerIcons(IIconRegister icon) {
+   public void registerBlockIcons(IIconRegister icon) {
       this.iconSpin = icon.registerIcon("miners:oreOpal");
    }
 

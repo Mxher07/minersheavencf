@@ -3,7 +3,7 @@
     "modid": "miners",
     "name": "Miner's Heaven",
     "description": "Miner's Heaven adds an extension to mining in Minecraft. It adds a new dimension with 9 or so ores for you to mine and try out. The ores can be cooked and turned into tools, armor, and weapons. The new dimension also increases the rate of generation for normal ores. Now, you can easily find iron, gold, coal, diamond, or any other ore in 'Miner's Heaven'",
-    "version": "v3.1.1",
+    "version": "3.1.2CF",
     "mcversion": "1.7.10",
     "url": "",
     "updateUrl": "",

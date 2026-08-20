@@ -16,7 +16,7 @@ public class Storage extends Block {
     }
 
    @SideOnly(Side.CLIENT)
-   public void registerIcons(IIconRegister icon) {
+   public void registerBlockIcons(IIconRegister icon) {
       if(this == MinersBlock.Bauxite || this == MinersBlock.Chromite || this == MinersBlock.Fluorite
             || this == MinersBlock.Lead || this == MinersBlock.Silver || this == MinersBlock.Platinum
             || this == MinersBlock.Amethyst || this == MinersBlock.Jade || this == MinersBlock.Bronze

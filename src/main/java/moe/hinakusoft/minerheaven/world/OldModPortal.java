@@ -18,7 +18,7 @@ public class OldModPortal extends BlockPortal {
    }
 
    @SideOnly(Side.CLIENT)
-   public void registerIcons(IIconRegister register) {
+   public void registerBlockIcons(IIconRegister register) {
       this.blockIcon = register.registerIcon("miners:modPortal");
    }
 

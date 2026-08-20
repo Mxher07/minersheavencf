@@ -153,7 +153,7 @@ public class BlockPortalFire extends BlockFire {
    }
 
    @SideOnly(Side.CLIENT)
-   public void registerIcons(IIconRegister register) {
+   public void registerBlockIcons(IIconRegister register) {
       this.iconArray = new IIcon[]{register.registerIcon("miners:fire_layer_0"), register.registerIcon("miners:fire_layer_1")};
    }
 

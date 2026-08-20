@@ -16,7 +16,7 @@ public class Ore extends Block {
    }
 
    @SideOnly(Side.CLIENT)
-   public void registerIcons(IIconRegister icon) {
+   public void registerBlockIcons(IIconRegister icon) {
       if(this == MinersBlock.oreBauxite || this == MinersBlock.oreChromite || this == MinersBlock.oreLead || this == MinersBlock.oreSilver || this == MinersBlock.oreCopper || this == MinersBlock.oreTin || this == MinersBlock.orePlatinum || this == MinersBlock.oreFluorite || this == MinersBlock.oreAmethyst || this == MinersBlock.oreJade || this == MinersBlock.oreGypsum || this == MinersBlock.oreMystery) {
          this.blockIcon = icon.registerIcon("miners:" + this.getUnlocalizedName().substring(5));
       }
