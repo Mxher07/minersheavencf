@@ -2,7 +2,6 @@ package moe.hinakusoft.minerheaven.items;
 
 import moe.hinakusoft.minerheaven.MinersBlock;
 import moe.hinakusoft.minerheaven.MinersHeaven;
-import moe.hinakusoft.minerheaven.MinersItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
@@ -20,9 +19,9 @@ public class Pickaxe extends ItemPickaxe {
    }
 
    public boolean func_150897_b(Block block) {
-      // Only the platinum pickaxe can harvest opal ore.
+      // Platinum-tier or better picks can harvest opal.
       if(block == MinersBlock.Opal || block == MinersBlock.oreOpal) {
-         return this == MinersItem.Pplatinum;
+         return this.toolMaterial.getHarvestLevel() >= moe.hinakusoft.minerheaven.ToolMaterial.PLATINUM.getHarvestLevel();
       }
       if(block == Blocks.obsidian) {
          return this.toolMaterial.getHarvestLevel() == 3;

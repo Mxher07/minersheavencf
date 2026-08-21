@@ -4,6 +4,7 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.Mod.EventHandler;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
@@ -12,16 +13,17 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.MinecraftForge;
 import moe.hinakusoft.minerheaven.utls.EventReciever;
 import moe.hinakusoft.minerheaven.utls.LangRegistry;
+import moe.hinakusoft.minerheaven.utls.OreDictRegistry;
 import moe.hinakusoft.minerheaven.world.biome.BiomeGenMine;
 
 @Mod(
    modid = "miners",
-   version = "3.1.2CF",
+   version = "3.1.3CF",
    name = "Miner\'s Heaven"
 )
 public class MinersHeaven {
    public static final String MODID = "miners";
-   public static final String VERSION = "3.1.2CF";
+   public static final String VERSION = "3.1.3CF";
    public static final String FOLDER = "miners:";
 
    @SidedProxy(
@@ -74,5 +76,10 @@ public class MinersHeaven {
       if(isAPILoaded) {
          new LangRegistry.ThreadCreateLang(event.getModConfigurationDirectory());
       }
+   }
+
+   @EventHandler
+   public void init(FMLInitializationEvent event) {
+      OreDictRegistry.registerAll();
    }
 }
